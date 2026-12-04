@@ -12,5 +12,5 @@ environments:
     baseUrl: https://testyard.onrender.com/
     credentials: {}
 policies:
-  trustMode: suggest
+  trustMode: observe
 connectors: {}
