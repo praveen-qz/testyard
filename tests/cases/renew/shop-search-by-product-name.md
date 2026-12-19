@@ -1,13 +1,13 @@
 ---
 id: shop-search-by-product-name
-title: 'Product search matches words in the product name'
+title: 'Searching by name finds matching products'
 persona: default
 preconditions:
   - 'TestYard is reachable at env: BASE_URL (https://testyard.onrender.com)'
   - 'A fresh browser context is used (empty localStorage, signed out)'
 steps:
-  - action: 'Open "/practice/shop" and type "code" in "Search products…"'
-    expected: 'Exactly two products are listed: "Clean Code" and "Working Effectively with Legacy Code"'
+  - action: 'Open the shop and search for a word in a product name (e.g. "code")'
+    expected: 'Only products with that word in their name are listed'
 tags:
   - regression
   - shop

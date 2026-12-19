@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { listedProducts, openShop, sortProducts } from '../../helpers/shop';
 
-test('Sorting by price high to low lists the most expensive products first', { tag: ['@regression', '@shop', '@search'] }, async ({ page }) => {
+test('Products can be sorted from highest to lowest price', { tag: ['@regression', '@shop', '@search'] }, async ({ page }) => {
   await openShop(page);
   await sortProducts(page, 'Price: high → low');
 

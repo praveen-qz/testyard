@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { currentStep, fillPassengers, pay, searchFlights, selectFlight, VALID_CARD } from '../../helpers/flights';
 
-test('A card the issuer declines does not confirm the booking', { tag: ['@regression', '@flights', '@payment'] }, async ({ page }) => {
+test('A booking is not confirmed when the card is declined', { tag: ['@regression', '@flights', '@payment'] }, async ({ page }) => {
   await searchFlights(page, { from: 'Delhi (DEL)', to: 'London (LHR)' });
   await selectFlight(page, 0);
   await fillPassengers(page, [{ name: 'Asha Verma', email: 'asha@example.com' }]);

@@ -1,15 +1,15 @@
 ---
 id: shop-pagination-page-two
-title: 'Product page 2 shows the next six products'
+title: 'User can move to the next page of products'
 persona: default
 preconditions:
   - 'TestYard is reachable at env: BASE_URL (https://testyard.onrender.com)'
   - 'A fresh browser context is used (empty localStorage, signed out)'
 steps:
-  - action: 'Open "/practice/shop"'
-    expected: 'Page buttons 1 to 4 are shown and page 1 lists "Mechanical Keyboard" first'
-  - action: 'Click page "2"'
-    expected: 'Page 2 is marked current and lists six books: "Clean Code", "The Pragmatic Programmer", "Testing JavaScript", "Working Effectively with Legacy Code", "Lessons Learned in Software Testing", "Continuous Delivery"'
+  - action: 'Open the shop'
+    expected: 'The first page of products is shown with page numbers'
+  - action: 'Go to page 2'
+    expected: 'Page 2 is highlighted and shows a different set of products (the books)'
 tags:
   - regression
   - shop

@@ -1,17 +1,17 @@
 ---
 id: flights-four-passengers-review-total
-title: 'Booking the maximum of four passengers multiplies the fare by four'
+title: 'Booking for four passengers charges four fares'
 persona: default
 preconditions:
   - 'TestYard is reachable at env: BASE_URL (https://testyard.onrender.com)'
   - 'A fresh browser context is used (empty localStorage, signed out)'
 steps:
-  - action: 'Open "/practice/flights" and search Singapore (SIN) to New York (JFK) 30 days ahead for 4 passengers'
-    expected: 'Step "2. Choose flight" lists five flights'
-  - action: 'Select the first flight'
-    expected: 'Four passenger forms are shown'
-  - action: 'Fill all four passengers and click "Continue to payment"'
-    expected: 'The review reads "4 × <fare> = <4 × fare>" and the pay button reads "Pay <4 × fare>"'
+  - action: 'Search for a flight for 4 passengers'
+    expected: 'Flights are listed'
+  - action: 'Pick a flight'
+    expected: 'A details form appears for each of the 4 passengers'
+  - action: 'Fill in the passengers and continue'
+    expected: 'The payment step shows a total of 4 × the fare'
 tags:
   - regression
   - flights

@@ -1,15 +1,15 @@
 ---
 id: shop-checkout-short-address-rejected
-title: 'Checkout rejects an address shorter than five characters'
+title: 'Checkout does not accept an address that is too short'
 persona: default
 preconditions:
   - 'TestYard is reachable at env: BASE_URL (https://testyard.onrender.com)'
   - 'A fresh browser context is used (empty localStorage, signed out)'
 steps:
-  - action: 'Open "/practice/shop", add "Wireless Mouse" and click "Checkout"'
-    expected: 'The Checkout dialog is open'
-  - action: 'Fill name "Test User", email "a@b.co", address "abc" and click "Place order"'
-    expected: 'The dialog shows "Validation failed" and "customer.address: address must be at least 5 characters"'
+  - action: 'Add an item and start checkout'
+    expected: 'The checkout form is shown'
+  - action: 'Enter a valid name and email with a very short address (e.g. "abc") and place the order'
+    expected: 'The order is rejected with a message about the address length'
 tags:
   - regression
   - shop

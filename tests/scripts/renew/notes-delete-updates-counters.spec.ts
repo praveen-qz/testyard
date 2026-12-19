@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { addNote, deleteNote, expectNoteCounts, openNotesSignedIn } from '../../helpers/notes';
 
-test('Deleting one of several notes updates the list and the counters', { tag: ['@regression', '@notes'] }, async ({ page }) => {
+test('Deleting a note removes it and updates the counts', { tag: ['@regression', '@notes'] }, async ({ page }) => {
   await openNotesSignedIn(page);
   await addNote(page, { title: 'Pay rent', category: 'Home' });
   await addNote(page, { title: 'Water plants', category: 'Home' });

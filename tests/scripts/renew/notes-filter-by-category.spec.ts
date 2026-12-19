@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { addNote, expectNoteCounts, filterNotes, openNotesSignedIn } from '../../helpers/notes';
 
-test('Category filter shows only the notes in that category', { tag: ['@regression', '@notes'] }, async ({ page }) => {
+test('Notes can be filtered by category', { tag: ['@regression', '@notes'] }, async ({ page }) => {
   await openNotesSignedIn(page);
   await addNote(page, { title: 'Pay rent', category: 'Home' });
   await addNote(page, { title: 'Sprint review', category: 'Work' });

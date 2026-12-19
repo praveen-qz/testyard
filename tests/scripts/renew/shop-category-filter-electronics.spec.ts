@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { filterCategory, openShop } from '../../helpers/shop';
 
-test('Electronics filter lists only electronics on a single page', { tag: ['@regression', '@shop', '@search'] }, async ({ page }) => {
+test('Filtering by category shows only that category', { tag: ['@regression', '@shop', '@search'] }, async ({ page }) => {
   await openShop(page);
   await filterCategory(page, 'Electronics');
 

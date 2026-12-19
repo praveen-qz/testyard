@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import { addToCart, expectCartTotals, expectedShipping, openShop, placeOrder } from '../../helpers/shop';
 import { formatMoney } from '../../helpers/money';
 
-test('A placed order shows the charged total and empties the cart', { tag: ['@smoke', '@shop', '@checkout'] }, async ({ page }) => {
+test('Placing an order confirms it and clears the cart', { tag: ['@smoke', '@shop', '@checkout'] }, async ({ page }) => {
   const subtotal = 24.5 + 39;
   await openShop(page);
   await addToCart(page, 'Wireless Mouse');

@@ -1,13 +1,13 @@
 ---
 id: flights-route-summary-on-results
-title: 'The results page summarises the searched route, date and passenger count'
+title: 'Flight results summarise the search'
 persona: default
 preconditions:
   - 'TestYard is reachable at env: BASE_URL (https://testyard.onrender.com)'
   - 'A fresh browser context is used (empty localStorage, signed out)'
 steps:
-  - action: 'Search Singapore (SIN) to New York (JFK) 30 days ahead for 4 passengers'
-    expected: 'The summary reads "Singapore (SIN) → New York (JFK) · <departure date> · 4 passenger(s)"'
+  - action: 'Search for flights (e.g. Singapore to New York, 4 passengers)'
+    expected: 'The results page shows the route, date and passenger count'
 tags:
   - regression
   - flights

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import { currentStep, fillPassengers, searchFlights, selectFlight } from '../../helpers/flights';
 import { formatMoney, parseMoney } from '../../helpers/money';
 
-test('Booking the maximum of four passengers multiplies the fare by four', { tag: ['@regression', '@flights', '@booking'] }, async ({ page }) => {
+test('Booking for four passengers charges four fares', { tag: ['@regression', '@flights', '@booking'] }, async ({ page }) => {
   await searchFlights(page, { from: 'Singapore (SIN)', to: 'New York (JFK)', passengers: 4 });
   await expect(page.getByTestId('flight')).toHaveCount(5);
 

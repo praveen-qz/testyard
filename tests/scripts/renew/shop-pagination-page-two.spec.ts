@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { goToProductPage, openShop } from '../../helpers/shop';
 
-test('Product page 2 shows the next six products', { tag: ['@regression', '@shop', '@pagination'] }, async ({ page }) => {
+test('User can move to the next page of products', { tag: ['@regression', '@shop', '@pagination'] }, async ({ page }) => {
   await openShop(page);
   await expect(page.locator('[data-testid^="shop-page-"]')).toHaveText(['1', '2', '3', '4']);
   await expect(page.getByTestId('product-name').first()).toHaveText('Mechanical Keyboard');
