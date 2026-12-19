@@ -40,6 +40,17 @@ export async function expectNoteCounts(page: Page, counts: Partial<Record<'All' 
   }
 }
 
+/** Clicks a category filter button ("All", "Home", "Work" or "Personal"). */
+export async function filterNotes(page: Page, label: 'All' | NoteCategory) {
+  await page.getByTestId(`filter-${label.toLowerCase()}`).click();
+}
+
+/** Deletes a note and waits for its card to disappear. */
+export async function deleteNote(page: Page, title: string) {
+  await noteCard(page, title).getByRole('button', { name: 'Delete' }).click();
+  await expect(noteCard(page, title)).toHaveCount(0);
+}
+
 /** Types into the notes search box. */
 export async function searchNotes(page: Page, text: string) {
   await page.getByTestId('note-search').fill(text);

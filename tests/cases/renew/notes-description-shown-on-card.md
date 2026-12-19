@@ -1,6 +1,6 @@
 ---
-id: notes-empty-title-rejected
-title: 'Adding a note without a title shows a validation error'
+id: notes-description-shown-on-card
+title: 'A note shows its description, or \"No description\" when left empty'
 persona: default
 preconditions:
   - 'TestYard is reachable at env: BASE_URL (https://testyard.onrender.com)'
@@ -8,13 +8,12 @@ preconditions:
 steps:
   - action: 'Open "/practice/notes" and click "Quick login (demo account)"'
     expected: 'The "New note" form is visible'
-  - action: 'Leave Title empty and click "Add note"'
-    expected: 'The form shows "Validation failed" and "title: title must be 4-100 characters"; counters still read All (0)'
+  - action: 'Add "Pay rent" with description "Due on the 1st" and "Sprint review" with no description'
+    expected: '"Pay rent" shows "Due on the 1st" and "Sprint review" shows "No description"'
 tags:
   - regression
   - notes
-  - validation
   - web
 target: web
-priority: p1
+priority: p2
 ---

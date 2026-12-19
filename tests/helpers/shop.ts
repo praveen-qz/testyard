@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { formatMoney } from './money';
+import { formatMoney, parseMoney } from './money';
 
 /** Business rule: orders under $75 pay a flat $5.99 shipping fee. */
 export const FREE_SHIPPING_FROM = 75;
@@ -12,6 +12,32 @@ export const DEFAULT_CUSTOMER: Customer = { name: 'Test User', email: 'buyer@exa
 export async function openShop(page: Page) {
   await page.goto('/practice/shop');
   await expect(page.getByTestId('product-card').first()).toBeVisible();
+}
+
+export type SortOption = 'Sort: featured' | 'Price: low → high' | 'Price: high → low' | 'Top rated' | 'Name A–Z';
+export type ShopCategory = 'All categories' | 'Electronics' | 'Books' | 'Home' | 'Clothing';
+
+/** Waits for the next product-list API response triggered by `action`. */
+async function reloadingProducts(page: Page, action: () => Promise<unknown>) {
+  const loaded = page.waitForResponse(r => r.url().includes('/api/products') && r.ok());
+  await action();
+  await loaded;
+}
+
+/** Types in "Search products…" and waits for the list to refresh. */
+export const searchProducts = (page: Page, text: string) => reloadingProducts(page, () => page.getByTestId('shop-search').fill(text));
+/** Picks a category and waits for the list to refresh. */
+export const filterCategory = (page: Page, category: ShopCategory) => reloadingProducts(page, () => page.getByTestId('shop-category').selectOption(category));
+/** Picks a sort order and waits for the list to refresh. */
+export const sortProducts = (page: Page, option: SortOption) => reloadingProducts(page, () => page.getByTestId('shop-sort').selectOption({ label: option }));
+/** Clicks a pagination button and waits for the list to refresh. */
+export const goToProductPage = (page: Page, n: number) => reloadingProducts(page, () => page.getByTestId(`shop-page-${n}`).click());
+
+/** Names and prices (as numbers) of the products currently listed. */
+export async function listedProducts(page: Page) {
+  const names = await page.getByTestId('product-name').allInnerTexts();
+  const prices = (await page.getByTestId('product-price').allInnerTexts()).map(parseMoney);
+  return names.map((name, i) => ({ name, price: prices[i] }));
 }
 
 export const productCard = (page: Page, name: string) => page.getByTestId('product-card').filter({ hasText: name });

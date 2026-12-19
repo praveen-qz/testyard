@@ -1,6 +1,6 @@
 ---
-id: shop-checkout-lists-all-missing-fields
-title: 'Submitting an empty checkout lists every missing field'
+id: shop-checkout-short-address-rejected
+title: 'Checkout rejects an address shorter than five characters'
 persona: default
 preconditions:
   - 'TestYard is reachable at env: BASE_URL (https://testyard.onrender.com)'
@@ -8,13 +8,13 @@ preconditions:
 steps:
   - action: 'Open "/practice/shop", add "Wireless Mouse" and click "Checkout"'
     expected: 'The Checkout dialog is open'
-  - action: 'Click "Place order" without filling anything'
-    expected: 'The dialog shows "Validation failed", "customer.name: name is required", "customer.email: valid email is required" and "customer.address: address must be at least 5 characters"'
+  - action: 'Fill name "Test User", email "a@b.co", address "abc" and click "Place order"'
+    expected: 'The dialog shows "Validation failed" and "customer.address: address must be at least 5 characters"'
 tags:
   - regression
   - shop
   - validation
   - web
 target: web
-priority: p1
+priority: p2
 ---

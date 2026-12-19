@@ -61,6 +61,12 @@ export async function requestPasswordReset(page: Page, email: string) {
   return msg.innerText();
 }
 
+/** "One-time password" tab: submits the request form. Does not assert the outcome. */
+export async function submitOtpRequest(page: Page, email: string) {
+  await page.getByTestId('otp-request-email').fill(email);
+  await page.getByTestId('otp-request-submit').click();
+}
+
 /** "One-time password" tab: requests a code and returns the 6-digit code shown in practice mode. */
 export async function requestOtp(page: Page, email = DEMO_USER.email) {
   await page.getByTestId('otp-request-email').fill(email);
